@@ -1,0 +1,65 @@
+import React, { useState } from "react";
+import { Messages } from "../[projectId]/page";
+import { ArrowUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+type Props = {
+  messages: Messages[];
+  unSend: (text: string) => void;
+};
+
+function ChatSection({ messages, unSend }: Props) {
+  const [input, setInput] = useState<string>("");
+
+  const handleSend = () => {
+    if (!input.trim()) return;
+    unSend(input);
+    setInput("");
+  };
+
+  return (
+    <div className="w-96 shadow h-[91vh] p-4 flex flex-col">
+      {/* message section */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-3 flex flex-col">
+        {messages?.length === 0 ? (
+          <p className="text-gray-400 text-center">No Messages Yet</p>
+        ) : (
+          messages.map((msg, index) => (
+            <div
+              key={index}
+              className={`flex ${
+                msg.role === "user" ? "justify-end" : "justify-start"
+              }`}
+            >
+              <div
+                className={`p-2 rounded-lg max-w-[80%] ${
+                  msg.role === "user"
+                    ? "bg-gray-100 text-black"
+                    : "bg-gray-300 text-black"
+                }`}
+              >
+                {msg.content}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* footer input */}
+      <div className="p-3 border-t flex items-center gap-2">
+        <textarea
+          value={input}
+          placeholder="Describe Your Website Design Idea"
+          className="flex-1 resize-none border rounded-lg px-3 py-2 focus:outline-none focus:ring-2"
+          onChange={(event) => setInput(event.target.value)}
+        />
+
+        <Button onClick={handleSend}>
+          <ArrowUp />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export default ChatSection;
